@@ -43,6 +43,10 @@
 #let Rec = math.op("Rec")
 #let Rnd = math.op("Rnd")
 
+= Explanation
+
+== Iteration <sec:iteration>
+
 = Operations
 
 == General Operations
@@ -108,6 +112,18 @@ or end of the script.
 
 == Summation
 
+#figure(caption: [Properties of the summation script], table(
+  columns: 2,
+  table.header[*Property*][*Value*],
+  [Order], [$0$],
+  [Resumable], [Yes],
+  [Registers], [2],
+  [Constants], [1],
+  [Requires fixed precision], [No],
+))
+
+*Script*:
+
 $
   sum_(x=0)^A f(x) = 0 / (A + 1 - x) + 0 Rec(x + 1, 0) + f(x) "M+"
 $
@@ -132,71 +148,99 @@ $
 
 #let fib = math.op("fib")
 
-=== Chain
+The Fibonacci function is defined as:
 
 $
-  fib(A) =
-  D + E -> F : & \
-      E -> D : & \
-      F -> E : & \
-  0Rec(x+1, 0) & + 0 sqrt((A - x) / (abs(A - X))) \
+  fib(n) = cases(
+    fib(n-1) + fib(n-2) & quad "if" n > 1,
+    n & quad "if" n <= 1,
+  ) quad "for" n in NN^+
 $
 
-#figure(caption: [Inputs], table(
-  columns: 3,
-  [*Variable*], [*Initial Value*], [*Explanation*],
-  [$D$], [$0$], [$fib(0) = 0$],
-  [$E$], [$1$], [$fib(1) = 1$],
-  [$x$], [$3$], [$fib(2)$ and $fib(3)$ will be evaluated while typing the script],
-  [$A$], [`{n}`], [],
-))
+=== Bound Version
 
-#figure(caption: [Outputs], table(
+This function calculates the $n$th Fibonacci number for any $n > 1$.
+
+#figure(caption: [Properties of the $fib$ script], table(
   columns: 2,
-  [*Variable*], [*Description*],
-  [$F$], [$fib(n)$],
+  table.header[*Property*][*Value*],
+  [Order], [$0$],
+  [Resumable], [Yes],
+  [Registers], [3],
+  [Constants], [1],
+  [Requires fixed precision], [No],
 ))
-
-
-=== Block
 
 Note: Technically, additional checks could be added to support $n=0$ and $n=1$.
 However, these simply complicate the expression for very little gain.
 
+*Script:*
+
 $
   fib(A) =
-  0 sqrt((A+2-x) / (abs(A+2-x))) +
-  0 Rec(sqrt((x+2)^2 + (M+y)^2), tan^(-1)( (M+y) / (x+2)))
-  + M + y -> M
+  0 sqrt((A+1-x) / (abs(A+1-x))) +
+  0 Rec(sqrt((x+1)^2 + (y+M)^2), tan^(-1)( (y+M) / (x+1)))
+  + y - M -> M
 $
 
-#figure(caption: [Pseudocode for Block Fibonacci])[
+#figure(caption: [Pseudocode for bound Fibonacci])[
   ```
-  // Since we check x before calculating this iteration,
-  // we need to add 2 to check if we should run this iteration
-  if x >= A + 2:
+  if x > A:
       exit
 
-    (x, y) = (x+2, y + M)
-    M += y
+  (x, y) = (x+1, y + M)
+  M = y - M
   ```
 ]
+
+Reasoning: Instead of saving the old value of y to a third register, we clobber that value
+and recalculate it by subtracting M. This costs another calculation but frees up a register.
+
+```
+0  1  1  2  3  5  8
+m  y
+m     y // y = y + m
+   m  y // m = y - m
+```
 
 #figure(caption: [Inputs], table(
   columns: 4,
   [*Variable*], [*Description*], [*Initial Value*], [*Explanation*],
-  [$x$], [Counter], [$3$], [M is started at 1, so the first iteration calculates the 3rd Fibonacci number],
+  [$x$], [Counter], [$2$], [$y$ is started at 1, so the first iteration calculates $fib(2)$],
   [$A$], [$n$th Fibonacci number to calculate], [`{n}` | `n` > 1], [],
-  [$y$], [Register 1], [$0$], [$fib(0) = 0$],
-  [$M$], [Register 2], [$1$], [$fib(1) = 1$],
+  [$M$], [Register 0], [$0$], [$fib(0) = 0$],
+  [$y$], [Register 1], [$1$], [$fib(1) = 1$],
 ))
 
 #figure(caption: [Outputs], table(
   columns: 2,
-  [*Variable*], [*Description*],
-  [$y$], [Output if $A$ is even. Ignore otherwise.],
-  [$M$], [Output if $A$ is odd. Ignore otherwise.],
+  [*Variable*], [*Value*],
+  [$y$], [$fib(n)$],
 ))
+
+=== Unbound Version
+
+An unbound version also exists. It is faster to type but requires manually
+keeping track of iteration counts.
+
+$
+  fib(i) = 0Rec(y + M, 90) + y - M -> M
+$
+
+#figure(caption: [Inputs], table(
+  columns: 4,
+  table.header()[*Variable*][*Description*][*Initial Value*][*Explanation*],
+  [$M$], [Register 0], [$0$], [$fib(0) = 0$],
+  [$y$], [Register 1], [$1$], [$fib(1) = 1$],
+  [$i$], [Number of iterations], [N/A], [See @sec:iteration],
+))
+
+#figure(caption: [Outputs], table(
+  columns: 2,
+  table.header()[*Variable*][*Value*],
+  [$y$], [$fib(i)$],
+))
+
 
 = Display
 
