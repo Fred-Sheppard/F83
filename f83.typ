@@ -210,3 +210,27 @@ $
   table.header[*Operation*][*Expression*],
   [`line[x] <- On`], [$A + 10^(10 - x)$],
 )
+
+= Future Work
+
+Below is a list of the most desired features:
+
+== Else Statements
+
+Currently when branching, we are forced to write something like:
+
+```
+if a % 2 == 0:
+  x
+if a % 2 == 1:
+  y
+```
+
+If we could create an "else" statement, repetition would be significantly reduced.
+
+```
+if a % 2 == 0:
+  x
+else:
+  y
+```
