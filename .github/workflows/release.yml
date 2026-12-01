@@ -28,7 +28,10 @@ jobs:
           typst-version: 0.15.1
 
       - name: Compile
-        run: typst compile f83.typ F83-User-Manual.pdf
+        run: |
+          pdf="F83-User-Manual-$(date -u +'%Y-%m-%d').pdf"
+          typst compile f83.typ "$pdf"
+          echo "PDF=$pdf" >> "$GITHUB_ENV"
 
       - name: Publish latest release
         if: github.ref_type == 'branch'
@@ -38,7 +41,7 @@ jobs:
           git tag -f latest
           git push -f origin latest
           gh release delete latest --yes || true
-          gh release create latest F83-User-Manual.pdf \
+          gh release create latest "$PDF" \
             --prerelease \
             --title "Latest" \
             --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC')."
@@ -49,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete "$GITHUB_REF_NAME" --yes || true
-          gh release create "$GITHUB_REF_NAME" F83-User-Manual.pdf \
+          gh release create "$GITHUB_REF_NAME" "$PDF" \
             --verify-tag \
             --title "$GITHUB_REF_NAME" \
             --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC')."
