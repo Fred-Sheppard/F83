@@ -48,7 +48,7 @@
 
 == General Operations
 
-#figure(caption: [Setting variables], table(
+#figure(caption: [Setting variables. Note that $x$ and $y$ cannot be set separately.], table(
   columns: 2,
   table.header[*Operation*][*Expression*],
   [$x, y <- A, B$], [$Rec(sqrt(A^2 + B^2), tan^(-1)(B/A))$],
