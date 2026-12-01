@@ -164,7 +164,7 @@ or end of the script.
 *Script*:
 
 $
-  sum_(x=0)^A f(x) = 0 / (A + 1 - x) + 0 Rec(x + 1, 0) + f(x) "M+"
+  sum_(x=0)^A f(x) = 0 / (A - x) + 0 Rec(x + 1, 0) + f(x) "M+"
 $
 
 
