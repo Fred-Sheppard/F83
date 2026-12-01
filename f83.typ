@@ -43,9 +43,19 @@
 #let Rec = math.op("Rec")
 #let Rnd = math.op("Rnd")
 
-= Explanation
+= Concepts
 
 == Iteration <sec:iteration>
+
+= Using this Guide
+
+== Properties Tables
+
+#figure(caption: [Explanation of the types of properties a script can have], table(
+  columns: 2,
+  table.header[*Property*][*Description*],
+  [TODO], [TODO],
+))
 
 = Operations
 
@@ -110,17 +120,45 @@ or end of the script.
 
 = Scripts
 
+#let properties-table(
+  caption: [Properties],
+  order: none,
+  resumable: none,
+  registers: none,
+  constants: none,
+  fixed-precision: none,
+  outputs-to: none,
+) = {
+  let rows = (
+    ([Order], order),
+    ([Resumable], resumable),
+    ([Registers], registers),
+    ([Constants], constants),
+    ([Requires fixed precision], fixed-precision),
+    ([Outputs To], outputs-to),
+  )
+  figure(caption: caption, table(
+    columns: 2,
+    table.header[*Property*][*Value*],
+    ..rows
+      .map(((label, value)) => {
+        assert(value != none, message: "missing property: " + label.text)
+        (label, [#value])
+      })
+      .flatten(),
+  ))
+}
+
 == Summation
 
-#figure(caption: [Properties of the summation script], table(
-  columns: 2,
-  table.header[*Property*][*Value*],
-  [Order], [$0$],
-  [Resumable], [Yes],
-  [Registers], [2],
-  [Constants], [1],
-  [Requires fixed precision], [No],
-))
+#properties-table(
+  order: $0$,
+  resumable: [Yes],
+  registers: 2,
+  constants: 1,
+  fixed-precision: [No],
+  outputs-to: [Register],
+)
 
 *Script*:
 
@@ -161,15 +199,14 @@ $
 
 This function calculates the $n$th Fibonacci number for any $n > 1$.
 
-#figure(caption: [Properties of the $fib$ script], table(
-  columns: 2,
-  table.header[*Property*][*Value*],
-  [Order], [$0$],
-  [Resumable], [Yes],
-  [Registers], [3],
-  [Constants], [1],
-  [Requires fixed precision], [No],
-))
+#properties-table(
+  order: $0$,
+  resumable: [Yes],
+  registers: 3,
+  constants: 1,
+  fixed-precision: [No],
+  outputs-to: [Register],
+)
 
 Note: Technically, additional checks could be added to support $n=0$ and $n=1$.
 However, these simply complicate the expression for very little gain.
