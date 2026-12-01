@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.typ"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push supersedes any build still in progress
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.1
+
+      - name: Compile
+        run: typst compile f83.typ F83-User-Manual.pdf
+
+      - name: Publish release release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f release
+          git push -f origin release
+          gh release delete release --yes || true
+          gh release create release F83-User-Manual.pdf \
+            --prerelease \
+            --title "Release" \
+            --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC')."
