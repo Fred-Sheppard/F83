@@ -2,6 +2,7 @@
 
 #set heading(numbering: "1.")
 #show heading.where(level: 1): it => pagebreak(weak: true) + it
+#show raw.where(block: true): block.with(fill: luma(240), inset: 8pt, radius: 4pt)
 
 #let date_format = "[day] [month repr:long] [year repr:full]"
 #let today = datetime.today().display(date_format)
