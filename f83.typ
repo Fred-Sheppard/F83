@@ -86,6 +86,24 @@
   ),
 )
 
+== Termination
+
+When iterating in a loop, it is often useful to halt once a certain condition has been met.
+As seen below, these comparisons are often easier to perform than standard comparisons.
+
+Take care when placing the termination expression in the script:
+the condition may be different depending on whether you check at the start
+or end of the script.
+
+#figure(caption: [Termination Checks], table(
+  columns: 3,
+  [*Condition*], [*Expression*], [Explanation],
+  [$x = A$], [$0 / (A - x)$], [Division by zero],
+  [$x >= A$], [$sqrt((A-x) / abs(A-x))$], "Division by zero,
+    root of a negative number",
+  [$x > A$], [$sqrt((A+1-x) / abs(A+1-x))$], [$x >= A + 1$],
+))
+
 = Scripts
 
 == Summation
