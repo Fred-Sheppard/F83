@@ -278,3 +278,9 @@ if a % 2 == 0:
 else:
   y
 ```
+
+This can currently be performed by storing to a register, but that has plenty of issues:
+
+- Cannot store to a large-letter register, as that must be the last operation in a script.
+- If storing to $x$ without clobbering $y$, must repeat the statement anyway.
+- Trivial to store to $x$ while clobbering $y$, but this limits useful programs dramatically.
