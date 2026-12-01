@@ -16,8 +16,6 @@
 
 = Introduction
 
-#lorem(50)
-
 = Getting Started
 
 == Terminology
