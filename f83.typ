@@ -109,11 +109,25 @@ or end of the script.
 == Summation
 
 $
-  sum_(x=0)^A f(x) = A / (x - B - 1) + 0 Rec(x + 1, 0) + f(x) "M+"
+  sum_(x=0)^A f(x) = 0 / (A + 1 - x) + 0 Rec(x + 1, 0) + f(x) "M+"
 $
 
-- *Setup*: $x <- A$
-- *Answer*: The summation will be stored in $M$.
+
+#figure(caption: [Inputs], table(
+  columns: 3,
+  [*Variable*], [*Description*], [*Initial Value*],
+  [$x$], [Counter], [$0$],
+  [$A$], [Stopping point (inclusive)], [`{n}`],
+  [$M$], [Accumulator], [$0$],
+  [$f(x)$], [Function to sum], [N/A],
+))
+
+#figure(caption: [Outputs], table(
+  columns: 2,
+  [*Variable*], [*Description*],
+  [$M$], [Sum],
+))
+
 
 = Display
 
