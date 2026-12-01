@@ -128,6 +128,75 @@ $
   [$M$], [Sum],
 ))
 
+== Fibonacci
+
+#let fib = math.op("fib")
+
+=== Chain
+
+$
+  fib(A) =
+  D + E -> F : & \
+      E -> D : & \
+      F -> E : & \
+  0Rec(x+1, 0) & + 0 sqrt((A - x) / (abs(A - X))) \
+$
+
+#figure(caption: [Inputs], table(
+  columns: 3,
+  [*Variable*], [*Initial Value*], [*Explanation*],
+  [$D$], [$0$], [$fib(0) = 0$],
+  [$E$], [$1$], [$fib(1) = 1$],
+  [$x$], [$3$], [$fib(2)$ and $fib(3)$ will be evaluated while typing the script],
+  [$A$], [`{n}`], [],
+))
+
+#figure(caption: [Outputs], table(
+  columns: 2,
+  [*Variable*], [*Description*],
+  [$F$], [$fib(n)$],
+))
+
+
+=== Block
+
+Note: Technically, additional checks could be added to support $n=0$ and $n=1$.
+However, these simply complicate the expression for very little gain.
+
+$
+  fib(A) =
+  0 sqrt((A+2-x) / (abs(A+2-x))) +
+  0 Rec(sqrt((x+2)^2 + (M+y)^2), tan^(-1)( (M+y) / (x+2)))
+  + M + y -> M
+$
+
+#figure(caption: [Pseudocode for Block Fibonacci])[
+  ```
+  // Since we check x before calculating this iteration,
+  // we need to add 2 to check if we should run this iteration
+  if x >= A + 2:
+      exit
+
+    (x, y) = (x+2, y + M)
+    M += y
+  ```
+]
+
+#figure(caption: [Inputs], table(
+  columns: 4,
+  [*Variable*], [*Description*], [*Initial Value*], [*Explanation*],
+  [$x$], [Counter], [$3$], [M is started at 1, so the first iteration calculates the 3rd Fibonacci number],
+  [$A$], [$n$th Fibonacci number to calculate], [`{n}` | `n` > 1], [],
+  [$y$], [Register 1], [$0$], [$fib(0) = 0$],
+  [$M$], [Register 2], [$1$], [$fib(1) = 1$],
+))
+
+#figure(caption: [Outputs], table(
+  columns: 2,
+  [*Variable*], [*Description*],
+  [$y$], [Output if $A$ is even. Ignore otherwise.],
+  [$M$], [Output if $A$ is odd. Ignore otherwise.],
+))
 
 = Display
 
