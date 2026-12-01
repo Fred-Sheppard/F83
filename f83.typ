@@ -42,6 +42,7 @@
 
 #let Rec = math.op("Rec")
 #let Rnd = math.op("Rnd")
+#let Ans = math.op("Ans")
 
 = Concepts
 
@@ -179,7 +180,8 @@ $
 #figure(caption: [Outputs], table(
   columns: 2,
   [*Variable*], [*Description*],
-  [$M$], [Sum],
+  [$M$], [$sum(f(x))$],
+  [$Ans$], [$f(A)$],
 ))
 
 == Fibonacci
@@ -253,6 +255,7 @@ m     y // y = y + m
   columns: 2,
   [*Variable*], [*Value*],
   [$y$], [$fib(n)$],
+  [$Ans$], [$fib(n-1)$],
 ))
 
 === Unbound Version
