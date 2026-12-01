@@ -42,7 +42,6 @@ jobs:
           git push -f origin latest
           gh release delete latest --yes || true
           gh release create latest "$PDF" \
-            --prerelease \
             --title "Latest" \
             --notes "Built from ${GITHUB_SHA::7} on $(date -u +'%Y-%m-%d %H:%M UTC')."
 
