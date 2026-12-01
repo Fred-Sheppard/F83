@@ -235,12 +235,14 @@ $
 Reasoning: Instead of saving the old value of y to a third register, we clobber that value
 and recalculate it by subtracting M. This costs another calculation but frees up a register.
 
-```
-0  1  1  2  3  5  8
-m  y
-m     y // y = y + m
-   m  y // m = y - m
-```
+#figure(caption: [Recalculating $M$ by subtracting from $y$ frees up a register.])[
+  ```
+  0  1  1  2  3  5  8
+  m  y
+  m     y // y = y + m
+     m  y // m = y - m
+  ```
+]
 
 #figure(caption: [Inputs], table(
   columns: 4,
