@@ -164,9 +164,20 @@ or end of the script.
 *Script*:
 
 $
-  sum_(x=0)^A f(x) = 0 / (A - x) + 0 Rec(x + 1, 0) + f(x) "M+"
+  sum_(x=0)^A f(x) = 0 / (A - x) + f(x) + 0 Rec(x + 1, 0) "M+"
 $
 
+Pseudocode:
+
+#figure(caption: [Pseudocode of the summation function.])[
+  ```
+  if x == A:
+    break
+
+  M += f(x)
+  x += 1
+  ```
+]
 
 #figure(caption: [Inputs], table(
   columns: 3,
